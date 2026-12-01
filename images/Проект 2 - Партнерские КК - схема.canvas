@@ -1,0 +1,27 @@
+{
+	"nodes":[
+		{"id":"0e861d7ef9c3fc83","type":"group","x":-391,"y":1199,"width":460,"height":388,"color":"#202ee9","label":"Банк"},
+		{"id":"f36e169ad44a43af","type":"group","x":-541,"y":859,"width":313,"height":220,"color":"1","label":"Партнер 1"},
+		{"id":"e96fd710c01eb254","type":"group","x":-41,"y":859,"width":313,"height":220,"color":"1","label":"Партнер N"},
+		{"id":"1e1c5b01da681798","type":"text","text":"Backend API","x":-521,"y":979,"width":250,"height":60},
+		{"id":"f4efc79b2268bd8f","type":"text","text":"...","x":-206,"y":955,"width":123,"height":60},
+		{"id":"5a8d96b362a9013d","type":"text","text":"","x":-311,"y":1339,"width":250,"height":60},
+		{"id":"0d34db29d729ea41","type":"text","text":"API Gateway","x":-250,"y":1239,"width":169,"height":60},
+		{"id":"37e180c24a2ac800","type":"text","text":"UI обработки заявки","x":-521,"y":895,"width":250,"height":60},
+		{"id":"e77bfe65d9057951","type":"text","text":"Backend API","x":-21,"y":985,"width":250,"height":60},
+		{"id":"2d6170d2247ca790","type":"text","text":"UI обработки заявки","x":-21,"y":901,"width":250,"height":60},
+		{"id":"2a02d03e3a73a1a9","type":"text","text":"","x":-291,"y":1369,"width":250,"height":60},
+		{"id":"d1dfd16fd65dd496","type":"text","text":"Смежные \nсистемы","x":-376,"y":1499,"width":125,"height":60},
+		{"id":"de5c3f9ec9b7da60","type":"text","text":"Смежные \nсистемы","x":-228,"y":1499,"width":125,"height":60},
+		{"id":"262eb12981525191","type":"text","text":"Смежные \nсистемы","x":-83,"y":1499,"width":125,"height":60},
+		{"id":"dc8eb459aeb91a7d","type":"text","text":"Клиент","x":-352,"y":699,"width":123,"height":60},
+		{"id":"4fdb9df8fa50ad10","type":"text","text":"Клиент","x":139,"y":699,"width":123,"height":60},
+		{"id":"b211b12a3f1f2f15","type":"text","text":"Микросервисы","x":-271,"y":1399,"width":250,"height":61}
+	],
+	"edges":[
+		{"id":"a79ef6a1fc105075","fromNode":"1e1c5b01da681798","fromSide":"bottom","toNode":"0d34db29d729ea41","toSide":"top"},
+		{"id":"c90f8466fbe05cdc","fromNode":"dc8eb459aeb91a7d","fromSide":"bottom","toNode":"37e180c24a2ac800","toSide":"top"},
+		{"id":"104b530060622274","fromNode":"e77bfe65d9057951","fromSide":"bottom","toNode":"0d34db29d729ea41","toSide":"top"},
+		{"id":"1fc6e2ebf437f6ee","fromNode":"4fdb9df8fa50ad10","fromSide":"bottom","toNode":"2d6170d2247ca790","toSide":"top"}
+	]
+}

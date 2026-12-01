@@ -1,0 +1,39 @@
+{
+	"nodes":[
+		{"id":"0e861d7ef9c3fc83","type":"group","x":-391,"y":1199,"width":711,"height":321,"color":"#202ee9","label":"Сервисы кредитных карт"},
+		{"id":"0d34db29d729ea41","type":"text","text":"Анкетный сервис (онбординг)","x":-375,"y":1220,"width":175,"height":119},
+		{"id":"2a02d03e3a73a1a9","type":"text","text":"Рефинансирование кредитной  карты другого банка карты","x":104,"y":1220,"width":196,"height":119},
+		{"id":"b211b12a3f1f2f15","type":"text","text":"Выпуск кредитной карты","x":-144,"y":1220,"width":204,"height":119},
+		{"id":"b572d2e47124e7b8","type":"text","text":"Сайт Банка","x":-495,"y":1000,"width":250,"height":60},
+		{"id":"17bd5b188acbb5ef","type":"text","text":"Интернет Банк","x":-167,"y":1000,"width":250,"height":60},
+		{"id":"52e1a4652573f92e","type":"text","text":"Операционный фронт-офис","x":175,"y":1000,"width":250,"height":60},
+		{"id":"d2f28930629dbd0b","type":"text","text":"Кредитный конвейер (скоринг)","x":-500,"y":1630,"width":250,"height":60},
+		{"id":"a7301e90db062972","type":"text","text":"Процессинг","x":-167,"y":1630,"width":250,"height":60},
+		{"id":"d88f811181d9acf1","type":"text","text":"Карточка клиента","x":175,"y":1630,"width":250,"height":60},
+		{"id":"5a8d96b362a9013d","type":"text","text":"Обслуживание кредитной карты","x":-370,"y":1380,"width":166,"height":100},
+		{"id":"09a0e2aae86362bb","type":"text","text":"Предобренные кредитные карты","x":-144,"y":1380,"width":204,"height":100},
+		{"id":"74f0205607456f28","type":"text","text":"Закрытие и удержание","x":104,"y":1380,"width":204,"height":100},
+		{"id":"43d9761586e5dbd0","x":-805,"y":1289,"width":250,"height":60,"type":"text","text":""},
+		{"id":"6c516f95bd7cae06","x":-775,"y":1309,"width":250,"height":60,"type":"text","text":""},
+		{"id":"0e568194c7c23788","x":-745,"y":1339,"width":250,"height":60,"type":"text","text":"Технологические сервисы"},
+		{"id":"1a5b1d672dae1060","type":"text","text":"","x":425,"y":1299,"width":250,"height":60},
+		{"id":"ab46bcbb0b780ac0","type":"text","text":"","x":455,"y":1319,"width":250,"height":60},
+		{"id":"c2da682b7e095a4a","type":"text","text":"Смежные сервисы","x":485,"y":1349,"width":250,"height":60}
+	],
+	"edges":[
+		{"id":"7adbf328a676850c","fromNode":"b572d2e47124e7b8","fromSide":"bottom","toNode":"0e861d7ef9c3fc83","toSide":"top"},
+		{"id":"a6b33df929dea67a","fromNode":"17bd5b188acbb5ef","fromSide":"bottom","toNode":"0e861d7ef9c3fc83","toSide":"top"},
+		{"id":"b672091eaf7ebda0","fromNode":"52e1a4652573f92e","fromSide":"bottom","toNode":"0e861d7ef9c3fc83","toSide":"top"},
+		{"id":"c82910d860f37528","fromNode":"d2f28930629dbd0b","fromSide":"top","toNode":"0e861d7ef9c3fc83","toSide":"bottom"},
+		{"id":"6807616066d9d35c","fromNode":"a7301e90db062972","fromSide":"top","toNode":"0e861d7ef9c3fc83","toSide":"bottom"},
+		{"id":"6ab3e4e8e8b4d375","fromNode":"d88f811181d9acf1","fromSide":"top","toNode":"0e861d7ef9c3fc83","toSide":"bottom"},
+		{"id":"90e4ac343c8fcc86","fromNode":"0e861d7ef9c3fc83","fromSide":"bottom","toNode":"d2f28930629dbd0b","toSide":"top"},
+		{"id":"7849ee1346d423bf","fromNode":"0e861d7ef9c3fc83","fromSide":"bottom","toNode":"a7301e90db062972","toSide":"top"},
+		{"id":"e0b15770827a6a02","fromNode":"0e861d7ef9c3fc83","fromSide":"bottom","toNode":"d88f811181d9acf1","toSide":"top"},
+		{"id":"764c0c501de25d79","fromNode":"0e861d7ef9c3fc83","fromSide":"top","toNode":"b572d2e47124e7b8","toSide":"bottom"},
+		{"id":"87e22e9586a41c2b","fromNode":"0e861d7ef9c3fc83","fromSide":"top","toNode":"17bd5b188acbb5ef","toSide":"bottom"},
+		{"id":"865fae3a28c655c7","fromNode":"0e861d7ef9c3fc83","fromSide":"top","toNode":"52e1a4652573f92e","toSide":"bottom"},
+		{"id":"b6be822576117f25","fromNode":"0e568194c7c23788","fromSide":"right","toNode":"0e861d7ef9c3fc83","toSide":"left"},
+		{"id":"65f56aba6f5a828e","fromNode":"c2da682b7e095a4a","fromSide":"left","toNode":"0e861d7ef9c3fc83","toSide":"right"}
+	]
+}

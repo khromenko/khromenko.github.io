@@ -1,0 +1,24 @@
+{
+	"nodes":[
+		{"id":"f24853806d71bdfe","type":"group","x":1170,"y":340,"width":460,"height":388,"color":"#202ee9","label":"Банк"},
+		{"id":"dfbef43f8b5ae345","type":"group","x":1020,"y":-60,"width":400,"height":300,"color":"1","label":"Партнер"},
+		{"id":"24fa548ed816cc0f","type":"group","x":1100,"y":-10,"width":300,"height":150,"label":"Мобильное приложение"},
+		{"id":"b60b0864a7dc7899","type":"text","text":"Смежные \nсистемы","x":1185,"y":640,"width":125,"height":60},
+		{"id":"dfdc970c80464154","type":"text","text":"API gateway","x":1250,"y":380,"width":250,"height":60},
+		{"id":"9d43d8cdb911c2fd","type":"text","text":"","x":1250,"y":480,"width":250,"height":60},
+		{"id":"d3f207fa2103a446","type":"text","text":"","x":1270,"y":510,"width":250,"height":60},
+		{"id":"a16557aa54c9062e","type":"text","text":"Микросервисы","x":1290,"y":540,"width":250,"height":60},
+		{"id":"52f03d0f8506dac6","type":"text","text":"Смежные \nсистемы","x":1333,"y":640,"width":125,"height":60},
+		{"id":"869d28d739b42ef0","type":"text","text":"Смежные \nсистемы","x":1478,"y":640,"width":125,"height":60},
+		{"id":"75871371fe6d2e0d","type":"text","text":"Изолированный контрур","x":1240,"y":20,"width":140,"height":91},
+		{"id":"5c4e92fccc184569","type":"text","text":"Backend API","x":1040,"y":160,"width":250,"height":60},
+		{"id":"c7a90bd31e80852c","type":"text","text":"Клиент","x":1480,"y":36,"width":123,"height":60}
+	],
+	"edges":[
+		{"id":"01dd9f9776d0b2dd","fromNode":"c7a90bd31e80852c","fromSide":"left","toNode":"24fa548ed816cc0f","toSide":"right"},
+		{"id":"aa002093ee3078ed","fromNode":"75871371fe6d2e0d","fromSide":"bottom","toNode":"dfdc970c80464154","toSide":"top"},
+		{"id":"b30ade397d28f26f","fromNode":"dfdc970c80464154","fromSide":"top","toNode":"75871371fe6d2e0d","toSide":"bottom"},
+		{"id":"eaf55c94d37c811c","fromNode":"5c4e92fccc184569","fromSide":"bottom","toNode":"dfdc970c80464154","toSide":"top"},
+		{"id":"646a89ca7141fc81","fromNode":"dfdc970c80464154","fromSide":"top","toNode":"5c4e92fccc184569","toSide":"bottom"}
+	]
+}
