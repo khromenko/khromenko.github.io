@@ -12,7 +12,7 @@
 ## Ключевые компетенции
 
 | Блок | Компетенции |
-| ---- | --- |
+| --- | --- |
 | Управление | Портфель и программа проектов, Agile/Scrum, бюджетирование, управление рисками, стейкхолдеры, команды до 130 человек |
 | Технологии | Java, SQL, React, Next.js, микросервисы, Kubernetes, Docker, CI/CD, API/SDK, интеграции |
 | ML/AI | Python, pandas, numpy, scikit-learn, PyTorch, MLflow, Airflow, FastAPI; recsys, uplift, CNN, NLP, мультимодальные модели |
