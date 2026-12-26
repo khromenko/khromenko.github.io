@@ -64,10 +64,6 @@ CAPTION_RE = re.compile(r"^\*([^*].*?)\*\s*$")
 WIKILINK_RE = re.compile(r"(?<!!)\[\[([^\]]+?)\]\]")
 
 
-def route_of(card_stem: str) -> str:
-    return f"/projects/{card_stem.split('/')[0]}/{CARDS[card_stem][0]}"
-
-
 def fail(msg: str) -> None:
     print(f"ОШИБКА: {msg}", file=sys.stderr)
     sys.exit(1)
@@ -134,32 +130,58 @@ def convert_embeds(text: str, images_dir: pathlib.Path, missing: list[str]) -> s
     return "\n".join(out)
 
 
-def convert_wikilinks(text: str, unresolved: list[str]) -> str:
+def convert_wikilinks(text: str, routes: dict[str, str], unresolved: list[str]) -> str:
     def repl(m: re.Match) -> str:
         raw = m.group(1).strip()
         target, _, alias = raw.partition("|")
         target, alias = target.strip(), alias.strip()
-        if target in CARDS:
+        if target in routes:
             label = alias or target
-            return f"[{label}]({route_of(target)})"
+            return f"[{label}]({routes[target]})"
         unresolved.append(raw)
         return m.group(0)
 
     return WIKILINK_RE.sub(repl, text)
 
 
-def convert_markdown(text: str, images_dir: pathlib.Path, source_name: str, is_index: bool) -> str:
+def convert_markdown(
+    text: str,
+    images_dir: pathlib.Path,
+    source_name: str,
+    is_index: bool,
+    routes: dict[str, str],
+) -> str:
     missing, unresolved = [], []
     text = text.replace("\r\n", "\n")
     if is_index:
         text = strip_toc(text)
     text = convert_embeds(text, images_dir, missing)
-    text = convert_wikilinks(text, unresolved)
+    text = convert_wikilinks(text, routes, unresolved)
     if missing:
         fail(f"{source_name}: не найдены файлы картинок: {', '.join(missing)}")
     if unresolved:
         fail(f"{source_name}: ссылки не на карточки (добавьте их в CARDS или уберите): {unresolved}")
     return add_frontmatter(text.strip() + "\n")
+
+
+def collect_cards(build: pathlib.Path) -> tuple[dict[str, str], list[tuple[str, str, list[tuple[pathlib.Path, str, str]]]]]:
+    """Собрать карточки по разделам. Возвращает маршруты (stem → /projects/…) и разделы для меню."""
+    routes: dict[str, str] = {}
+    sections: list[tuple[str, str, list[tuple[pathlib.Path, str, str]]]] = []
+    for folder, key, label in SECTIONS:
+        section_dir = build / folder
+        if not section_dir.is_dir():
+            fail(f"нет папки раздела: {section_dir}")
+        cards = []
+        for card in sorted(section_dir.glob("*.md")):
+            stem = card.stem
+            if stem not in CARDS:
+                fail(f"новая карточка «{stem}» — добавьте её в CARDS скрипта sync_content.py")
+            slug, menu_label = CARDS[stem]
+            routes[stem] = f"/projects/{key}/{slug}"
+            cards.append((card, slug, menu_label))
+        sections.append((key, label, cards))
+    return routes, sections
 
 
 def main() -> int:
@@ -175,21 +197,17 @@ def main() -> int:
     if not images_dir.is_dir():
         fail(f"нет папки с картинками: {images_dir}")
 
-    index_md = convert_markdown((build / INDEX_NAME).read_text(encoding="utf-8"), images_dir, INDEX_NAME, True)
+    routes, sections = collect_cards(build)
+    index_md = convert_markdown(
+        (build / INDEX_NAME).read_text(encoding="utf-8"), images_dir, INDEX_NAME, True, routes
+    )
     pages: dict[str, str] = {}
     sidebar: list[dict] = [{"text": "Портфолио", "items": [{"text": "Главная — краткое портфолио", "link": "/"}]}]
 
-    for folder, key, label in SECTIONS:
-        section_dir = build / folder
-        if not section_dir.is_dir():
-            fail(f"нет папки раздела: {section_dir}")
+    for key, label, cards in sections:
         items = []
-        for card in sorted(section_dir.glob("*.md")):
-            stem = card.stem
-            if stem not in CARDS:
-                fail(f"новая карточка «{stem}» — добавьте её в CARDS скрипта sync_content.py")
-            slug, menu_label = CARDS[stem]
-            body = convert_markdown(card.read_text(encoding="utf-8"), images_dir, stem, False)
+        for card, slug, menu_label in cards:
+            body = convert_markdown(card.read_text(encoding="utf-8"), images_dir, card.stem, False, routes)
             pages[f"projects/{key}/{slug}.md"] = body
             items.append({"text": menu_label, "link": f"/projects/{key}/{slug}"})
         sidebar.append({"text": label, "collapsed": False, "items": items})
