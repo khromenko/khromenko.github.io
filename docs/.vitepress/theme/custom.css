@@ -1,0 +1,44 @@
+/* Оформление под пример BERTopic (Material): тёмная тема, аккуратные скриншоты с подписями */
+
+:root {
+  --vp-c-brand-1: #7aa2f7;
+  --vp-c-brand-2: #89b4fa;
+  --vp-c-brand-3: #5b7fd6;
+}
+
+/* Скриншоты проектов: центр, рамка, подпись курсивом под картинкой */
+.shot {
+  margin: 1.25rem 0;
+  text-align: center;
+}
+
+.shot img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg-soft);
+}
+
+.shot figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--vp-c-text-2);
+}
+
+/* Таблицы не вылезают за контент */
+.vp-doc table {
+  display: table;
+  width: 100%;
+}
+
+.vp-doc th,
+.vp-doc td {
+  word-break: normal;
+}
+
+/* Шапка: контакты в меню компактнее */
+.VPNavBarMenu .VPNavBarMenuLink {
+  font-weight: 500;
+}

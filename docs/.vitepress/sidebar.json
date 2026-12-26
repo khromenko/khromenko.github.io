@@ -1,0 +1,71 @@
+[
+  {
+    "text": "Портфолио",
+    "items": [
+      {
+        "text": "Главная — краткое портфолио",
+        "link": "/"
+      }
+    ]
+  },
+  {
+    "text": "Банковские проекты",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "01 · Запуск white-label кошелька",
+        "link": "/projects/bank/white-label-wallet"
+      },
+      {
+        "text": "02 · Партнёрские продажи кредитных карт",
+        "link": "/projects/bank/partner-credit-cards"
+      },
+      {
+        "text": "03 · Стрим «Кредитные карты»",
+        "link": "/projects/bank/credit-cards-stream"
+      }
+    ]
+  },
+  {
+    "text": "AI/агенты",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "04 · RAG-ассистент руководителя проекта",
+        "link": "/projects/ai/rag-assistant"
+      },
+      {
+        "text": "05 · Минимальный AI-агент (TinyAgent)",
+        "link": "/projects/ai/tiny-agent"
+      }
+    ]
+  },
+  {
+    "text": "ML/DL-проекты",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "06 · Оценка калорийности блюд",
+        "link": "/projects/ml-dl/food-calories"
+      },
+      {
+        "text": "07 · Рекомендательная система e-commerce",
+        "link": "/projects/ml-dl/ecommerce-recsys"
+      },
+      {
+        "text": "08 · Uplift-модель для промо",
+        "link": "/projects/ml-dl/uplift-promo"
+      }
+    ]
+  },
+  {
+    "text": "Pet-проект",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "09 · Эксплуатация коттеджных посёлков",
+        "link": "/projects/pet/estate-management"
+      }
+    ]
+  }
+]
