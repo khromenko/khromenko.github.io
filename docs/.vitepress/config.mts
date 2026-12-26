@@ -7,6 +7,12 @@ export default defineConfig({
   description: 'ИТ-менеджер проектов и разработки — портфолио проектов и кейсов',
   cleanUrls: true,
   appearance: 'dark',
+  markdown: {
+    // Obsidian считает одиночный перенос строки переносом в абзаце
+    // («**Период:** …» / «**Контекст:** …» на соседних строках).
+    // markdown-it по умолчанию склеивает их в одну строку — включаем breaks.
+    breaks: true,
+  },
   head: [
     ['meta', { name: 'author', content: 'Хроменко Алексей' }],
     ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
