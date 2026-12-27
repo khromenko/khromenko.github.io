@@ -22,12 +22,11 @@ export default defineConfig( ({mode}) => {
     head: [
       ['meta', { name: 'author', content: 'Хроменко Алексей' }],
       ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
-      ymId ? [
+      ymId ? [ 
         'script', {},
         `
         <!-- Yandex.Metrika counter -->
-        <script type="text/javascript">
-            (function(m,e,t,r,i,k,a){
+          (function(m,e,t,r,i,k,a){
                 m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
                 m[i].l=1*new Date();
                 for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
@@ -35,11 +34,13 @@ export default defineConfig( ({mode}) => {
             })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=${ymId}', 'ym');
 
             ym(${ymId}, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-        </script>
-        <noscript><div><img src="https://mc.yandex.ru/watch/${ymId}" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-        <!-- /Yandex.Metrika counter -->
-        `
-      ] : []
+        `] : [],
+        ymId ? [ 
+          'noscript', {}, 
+          `
+          <!-- /Yandex.Metrika counter -->
+          <div><img src="https://mc.yandex.ru/watch/${ymId}" style="position:absolute; left:-9999px;" alt="" /></div>
+          `] : []
     ],
     themeConfig: {
       siteTitle: 'Хроменко Алексей',
